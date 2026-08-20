@@ -1,0 +1,241 @@
+import { useState, useEffect } from 'react';
+import { Compass, ShoppingBag, Menu, X, User, Sparkles, MessageCircle, ShieldCheck } from 'lucide-react';
+
+interface NavbarProps {
+  cartCount: number;
+  onOpenCart: () => void;
+  onOpenBooking: () => void;
+  onOpenAccount: () => void;
+  onOpenAdmin: () => void;
+  activeSection: string;
+  onNavigate: (sectionId: string) => void;
+}
+
+export function Navbar({
+  cartCount,
+  onOpenCart,
+  onOpenBooking,
+  onOpenAccount,
+  onOpenAdmin,
+  activeSection,
+  onNavigate,
+}: NavbarProps) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 15);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navItems = [
+    { id: 'hero', label: 'Home' },
+    { id: 'consultations', label: 'Consultations' },
+    { id: 'directions', label: '8 Directions' },
+    { id: 'elements', label: '5 Elements' },
+    { id: 'products', label: 'Sacred Store' },
+    { id: 'method', label: 'Method' },
+    { id: 'journal', label: 'Journal' },
+    { id: 'about', label: 'About' },
+  ];
+
+  const handleNavClick = (id: string) => {
+    onNavigate(id);
+    setMobileMenuOpen(false);
+  };
+
+  return (
+    <>
+      {/* Ultra-Luxury Top Announcement Ribbon */}
+      <div className="relative bg-gradient-to-r from-[#0D1B13] via-[#14291D] to-[#0D1B13] text-vastu-ivory py-2 px-4 sm:px-6 text-[11px] font-sans border-b border-[#C5A059]/30 shadow-inner">
+        {/* Subtle Gold Shimmer Line at Top */}
+        <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#C5A059]/60 to-transparent" />
+
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          {/* Left: Vedic Sanskrit Invocation & Philosophy */}
+          <div className="flex items-center gap-2.5 truncate">
+            <span className="font-serif italic text-vastu-gold text-xs hidden md:inline tracking-wider">
+              ॐ वास्तुपुरुषाय नमः
+            </span>
+            <span className="hidden md:inline text-vastu-gold/40">•</span>
+            <div className="flex items-center gap-1.5 text-vastu-cream/90 truncate">
+              <Sparkles className="w-3 h-3 text-vastu-gold flex-shrink-0 animate-pulse" />
+              <span className="truncate tracking-wide">
+                <strong className="text-vastu-gold font-medium">Vedic Architecture:</strong> 100% Non-Demolition Space Alignment for Homes & Workplaces
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Live Consultant Status, WhatsApp & Admin */}
+          <div className="flex items-center gap-3.5 flex-shrink-0 text-vastu-cream/90">
+            {/* Live Indicator */}
+            <div className="hidden sm:flex items-center gap-1.5 bg-[#1B382B]/80 px-2.5 py-0.5 rounded-full border border-emerald-500/30 text-[10px] text-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+              <span>Senior Experts Online</span>
+            </div>
+
+            {/* Direct WhatsApp Callout */}
+            <a
+              href="https://wa.me/919711855879?text=Hello%20Zen%20Vastu%2C%20I%20would%20like%20to%20inquire%20about%20a%20Vastu%20Consultation."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-vastu-gold transition-colors flex items-center gap-1.5 text-[11px] font-medium"
+            >
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="hidden lg:inline">+91 97118 55879</span>
+            </a>
+
+            <span className="text-vastu-gold/30">|</span>
+
+            {/* Admin Portal */}
+            <button
+              onClick={onOpenAdmin}
+              className="flex items-center gap-1 text-[11px] text-vastu-gold/80 hover:text-vastu-gold transition-colors font-medium"
+            >
+              <ShieldCheck className="w-3 h-3 text-vastu-gold/80" />
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Luxury Header Bar */}
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#FAF7F2]/95 backdrop-blur-md shadow-md border-b border-[#DED7C9]'
+            : 'bg-[#FAF7F2] border-b border-[#E8E1D3]'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20 gap-4">
+            {/* Brand Logo */}
+            <button
+              onClick={() => handleNavClick('hero')}
+              className="flex items-center gap-3.5 group text-left flex-shrink-0"
+            >
+              <div className="w-11 h-11 rounded-full border border-[#C5A059] text-vastu-forest flex items-center justify-center bg-gradient-to-b from-[#FAF7F2] to-[#F3EDE2] shadow-sm group-hover:scale-105 transition-transform flex-shrink-0 group-hover:border-[#A8823B]">
+                <Compass className="w-5 h-5 text-[#1B382B] stroke-[1.6] group-hover:rotate-45 transition-transform duration-500" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-2xl tracking-[0.08em] text-[#1B382B] font-semibold uppercase leading-none">
+                  ZEN VASTU
+                </span>
+                <span className="text-[9px] tracking-[0.3em] uppercase font-sans text-vastu-terracotta mt-1 font-medium">
+                  Sacred Architecture & Living
+                </span>
+              </div>
+            </button>
+
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 flex-1 mx-4">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-[13px] font-sans tracking-wide whitespace-nowrap transition-all py-1.5 relative group ${
+                    activeSection === item.id
+                      ? 'text-[#1B382B] font-semibold after:content-[""] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:bg-[#C5A059]'
+                      : 'text-vastu-muted hover:text-[#1B382B]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {activeSection !== item.id && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[#C5A059]/40 scale-x-0 group-hover:scale-x-100 transition-transform duration-200" />
+                  )}
+                </button>
+              ))}
+            </nav>
+
+            {/* Right Action Icons & Booking CTA */}
+            <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+              {/* User Account */}
+              <button
+                onClick={onOpenAccount}
+                className="p-2 text-[#1B382B] hover:text-[#C5A059] transition-colors rounded-full hover:bg-black/5"
+                title="Customer Account"
+              >
+                <User className="w-5 h-5 stroke-[1.75]" />
+              </button>
+
+              {/* Cart Drawer Trigger */}
+              <button
+                onClick={onOpenCart}
+                className="p-2 text-[#1B382B] hover:text-[#C5A059] transition-colors relative rounded-full hover:bg-black/5"
+                title="Shopping Cart"
+              >
+                <ShoppingBag className="w-5 h-5 stroke-[1.75]" />
+                {cartCount > 0 && (
+                  <span className="absolute top-0.5 right-0.5 bg-[#B44436] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Book Consultation CTA Button */}
+              <button
+                onClick={onOpenBooking}
+                className="inline-flex items-center justify-center bg-gradient-to-r from-[#1B382B] to-[#12261D] hover:from-[#12261D] hover:to-[#0D1B13] text-white px-5 py-2.5 rounded-sm text-xs uppercase tracking-wider font-semibold shadow-sm hover:shadow transition-all border border-[#C5A059]/40 hover:border-[#C5A059] whitespace-nowrap"
+              >
+                <span>Book Consultation</span>
+              </button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden p-2 rounded text-[#1B382B] hover:bg-black/5"
+                aria-label="Toggle navigation menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-[#FAF7F2] border-b border-[#DED7C9] px-6 py-6 space-y-4 shadow-xl animate-fadeIn">
+            <div className="flex flex-col space-y-2">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-left text-sm uppercase tracking-wider font-sans py-2.5 px-3 rounded transition-colors ${
+                    activeSection === item.id
+                      ? 'bg-vastu-cream text-vastu-forest font-bold'
+                      : 'text-vastu-muted hover:text-vastu-forest'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="pt-4 border-t border-[#DED7C9] flex flex-col gap-3">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenBooking();
+                }}
+                className="w-full bg-[#1B382B] text-white py-3 rounded-sm text-xs uppercase tracking-wider font-semibold shadow-sm text-center border border-[#C5A059]/40"
+              >
+                Book a Consultation
+              </button>
+              <div className="flex items-center justify-between text-xs text-vastu-muted pt-1">
+                <button onClick={onOpenAccount} className="hover:text-vastu-forest">
+                  My Account
+                </button>
+                <button onClick={onOpenAdmin} className="hover:text-vastu-forest">
+                  Admin Portal
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+    </>
+  );
+}
